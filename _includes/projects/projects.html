@@ -1,0 +1,5 @@
+<section id="proyectos"><h2>Proyectos</h2>
+{% assign project_pages = site.pages | where: "type", "project" | sort: "date" | reverse %}
+{% for project in project_pages %}{% unless project.draft %}
+<div class="entry"><small>{{ project.status }}</small><article><h3><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h3><p>{{ project.summary }}</p><p><a href="{{ project.url | relative_url }}">Ver ficha del proyecto</a></p></article></div>
+{% endunless %}{% endfor %}</section>
